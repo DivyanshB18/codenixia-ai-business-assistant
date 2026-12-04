@@ -281,11 +281,13 @@ with tab_admin:
                     color_discrete_map={"Hot": "#F43F5E", "Warm": "#F59E0B", "Cold": "#38BDF8"}
                 )
                 fig_pie.update_layout(
-                    paper_bgcolor="rgba(0,0,0,0)",
+                    paper_bgcolor="rgba(19, 26, 43, 0.75)",
                     plot_bgcolor="rgba(0,0,0,0)",
-                    font_color="#F8FAFC"
+                    font=dict(color="#F8FAFC", size=14),
+                    title_font=dict(color="#F8FAFC", size=18),
+                    legend=dict(font=dict(color="#F8FAFC", size=13))
                 )
-                st.plotly_chart(fig_pie, use_container_width=True)
+                st.plotly_chart(fig_pie, use_container_width=True, theme=None)
 
             with c2:
                 interest_counts = df["Interest"].value_counts().reset_index()
@@ -298,11 +300,14 @@ with tab_admin:
                 )
                 fig_bar.update_layout(
                     showlegend=False,
-                    paper_bgcolor="rgba(0,0,0,0)",
+                    paper_bgcolor="rgba(19, 26, 43, 0.75)",
                     plot_bgcolor="rgba(0,0,0,0)",
-                    font_color="#F8FAFC"
+                    font=dict(color="#F8FAFC", size=14),
+                    title_font=dict(color="#F8FAFC", size=18),
+                    xaxis=dict(title_font=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"), gridcolor="rgba(255,255,255,0.08)"),
+                    yaxis=dict(title_font=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"), gridcolor="rgba(255,255,255,0.08)")
                 )
-                st.plotly_chart(fig_bar, use_container_width=True)
+                st.plotly_chart(fig_bar, use_container_width=True, theme=None)
 
             st.divider()
 
