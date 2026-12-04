@@ -1,10 +1,11 @@
+import os
 import sqlite3
 from datetime import datetime
 
-DB_NAME = "business_assistant.db"
+DB_NAME = os.path.join(os.path.dirname(__file__), "business_assistant.db")
 
 def init_db():
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME, check_same_thread=False)
     cursor = conn.cursor()
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS leads (
@@ -21,7 +22,6 @@ def init_db():
             created_at TEXT
         )
     """)
-    # Purane table mein agar follow_up_status column na ho toh add kar dega
     try:
         cursor.execute("ALTER TABLE leads ADD COLUMN follow_up_status TEXT DEFAULT 'Pending'")
     except sqlite3.OperationalError:
@@ -30,7 +30,7 @@ def init_db():
     conn.close()
 
 def insert_lead(name, email, phone, interest, message, lead_score, ai_summary, email_status):
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME, check_same_thread=False)
     cursor = conn.cursor()
     created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     cursor.execute("""
@@ -41,7 +41,7 @@ def insert_lead(name, email, phone, interest, message, lead_score, ai_summary, e
     conn.close()
 
 def fetch_all_leads():
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME, check_same_thread=False)
     cursor = conn.cursor()
     cursor.execute("""
         SELECT id, name, email, phone, interest, message, lead_score, ai_summary, email_status, follow_up_status, created_at
@@ -52,14 +52,14 @@ def fetch_all_leads():
     return rows
 
 def update_follow_up_status(lead_id, new_status):
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME, check_same_thread=False)
     cursor = conn.cursor()
     cursor.execute("UPDATE leads SET follow_up_status = ? WHERE id = ?", (new_status, lead_id))
     conn.commit()
     conn.close()
 
 def delete_lead_by_id(lead_id):
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME, check_same_thread=False)
     cursor = conn.cursor()
     cursor.execute("DELETE FROM leads WHERE id = ?", (lead_id,))
     conn.commit()
