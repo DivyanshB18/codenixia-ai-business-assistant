@@ -16,10 +16,14 @@ init_db()
 # --- CUSTOM MODERN AI SAAS STYLING ---
 st.markdown("""
 <style>
-    /* Main Gradient Background */
+    /* Main Gradient Background & Global Text Contrast */
     .stApp {
         background: radial-gradient(circle at 15% 15%, #1E1B4B 0%, #0B0F19 45%, #060913 100%);
-        color: #F8FAFC;
+        color: #F8FAFC !important;
+    }
+
+    h1, h2, h3, h4, p, label, .stMarkdown p, .stMarkdown li {
+        color: #F8FAFC !important;
     }
 
     /* Hero Header Banner */
@@ -41,65 +45,80 @@ st.markdown("""
         margin: 0;
     }
     .hero-sub {
-        color: #CBD5E1;
+        color: #CBD5E1 !important;
         font-size: 0.98rem;
         margin-top: 6px;
     }
 
     /* Glassmorphism Metric Cards */
     div[data-testid="stMetric"] {
-        background: rgba(19, 26, 43, 0.75);
-        border: 1px solid rgba(129, 140, 248, 0.25);
+        background: rgba(19, 26, 43, 0.85) !important;
+        border: 1px solid rgba(129, 140, 248, 0.3) !important;
         border-radius: 14px;
         padding: 16px 20px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    div[data-testid="stMetric"] label, div[data-testid="stMetricValue"] {
+        color: #F8FAFC !important;
     }
 
     /* Styled Tabs */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
-        background-color: rgba(19, 26, 43, 0.6);
+        background-color: rgba(19, 26, 43, 0.85);
         padding: 6px;
         border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .stTabs [data-baseweb="tab"] {
         border-radius: 8px;
         padding: 10px 20px;
-        color: #94A3B8;
+        color: #E2E8F0 !important;
         font-weight: 600;
+    }
+    .stTabs [data-baseweb="tab"] p {
+        color: #E2E8F0 !important;
     }
     .stTabs [aria-selected="true"] {
         background: linear-gradient(90deg, #4F46E5, #7C3AED) !important;
         color: #FFFFFF !important;
     }
+    .stTabs [aria-selected="true"] p {
+        color: #FFFFFF !important;
+    }
 
     /* Chat Messages Card Look */
     div[data-testid="stChatMessage"] {
-        background: rgba(19, 26, 43, 0.65);
-        border: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(19, 26, 43, 0.88) !important;
+        border: 1px solid rgba(129, 140, 248, 0.25) !important;
         border-radius: 14px;
         padding: 12px 16px;
         margin-bottom: 10px;
     }
+    div[data-testid="stChatMessage"] p, div[data-testid="stChatMessage"] div {
+        color: #F8FAFC !important;
+    }
 
     /* Form & Input Containers */
     div[data-testid="stForm"] {
-        background: rgba(19, 26, 43, 0.7);
-        border: 1px solid rgba(99, 102, 241, 0.25);
+        background: rgba(19, 26, 43, 0.85) !important;
+        border: 1px solid rgba(99, 102, 241, 0.3) !important;
         border-radius: 16px;
         padding: 24px;
     }
 
     /* Primary Buttons */
     .stButton > button, div[data-testid="stFormSubmitButton"] > button {
-        background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%);
-        color: white;
-        border: none;
+        background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
         border-radius: 10px;
         font-weight: 600;
         padding: 0.55rem 1.2rem;
         transition: all 0.2s ease;
+    }
+    .stButton > button p, div[data-testid="stFormSubmitButton"] > button p {
+        color: #FFFFFF !important;
     }
     .stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {
         transform: translateY(-1px);
