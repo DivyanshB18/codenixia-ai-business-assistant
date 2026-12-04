@@ -1,0 +1,12 @@
+Company Name: Codenixia Academy & Tech Solutions
+Location: Pune, Maharashtra, India
+Website: www.codenixia.com
+
+Programs & Services Offered:
+1. AI & LLM Engineering Internship Program: 45-day to 3-month hands-on program covering Python, Prompt Engineering, LangChain, RAG, and deployment.
+2. Full-Stack Python & Cloud/DevOps Training: Intensive practical training on Python, Linux, Cloud, DevOps, and Data Science.
+3. Custom Business AI Automation: End-to-end AI chatbot, CRM lead automation, and workflow integration for businesses.
+
+Timings & Mode: Hybrid (Online live sessions + weekend mentorship).
+Support Email: admissions@codenixia.com
+Contact Hours: Monday to Saturday, 10:00 AM – 6:00 PM IST.
