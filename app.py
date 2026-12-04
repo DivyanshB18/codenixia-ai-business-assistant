@@ -13,106 +13,108 @@ for key in ["GEMINI_API_KEY", "SENDER_EMAIL", "SENDER_APP_PASSWORD", "ADMIN_PASS
 st.set_page_config(page_title="Codenixia AI Business Assistant", page_icon="🤖", layout="wide")
 init_db()
 
-# --- SOBER NEUTRAL ENTERPRISE UI STYLING ---
+# --- WARM SAND & SAGE-TEAL SOBER UI STYLING ---
 st.markdown("""
 <style>
-    /* Warm Alabaster Neutral Canvas */
+    /* Warm Sand-Beige Canvas for Clear Card Contrast */
     .stApp {
-        background-color: #F7F7F5;
-        color: #1C1917 !important;
+        background-color: #EAE7DF;
+        color: #1F2421 !important;
     }
 
     h1, h2, h3, h4, p, label, .stMarkdown p, .stMarkdown li {
-        color: #1C1917 !important;
+        color: #1F2421 !important;
     }
 
-    /* Clean Sober Header Card */
+    /* Soft Sage-Tinted Header Banner */
     .hero-banner {
-        background-color: #FFFFFF;
-        border: 1px solid #E5E5E0;
+        background: linear-gradient(135deg, #DCE7E2 0%, #E7ECE9 100%);
+        border: 1px solid #B7CCC2;
+        border-left: 5px solid #2D5A4C;
         border-radius: 12px;
         padding: 22px 26px;
         margin-bottom: 20px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 2px 6px rgba(31, 36, 33, 0.05);
     }
     .hero-title {
-        font-size: 1.75rem;
+        font-size: 1.8rem;
         font-weight: 700;
-        color: #1C1917 !important;
+        color: #1B3B32 !important;
         letter-spacing: -0.02em;
         margin: 0;
     }
     .hero-sub {
-        color: #57534E !important;
+        color: #42544D !important;
         font-size: 0.94rem;
-        margin-top: 4px;
+        margin-top: 5px;
     }
 
-    /* Neutral Metric Cards */
+    /* Elevated White Metric Cards with Sage Top Border */
     div[data-testid="stMetric"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #E5E5E0 !important;
+        border: 1px solid #D5D1C8 !important;
+        border-top: 3px solid #2D5A4C !important;
         border-radius: 10px;
         padding: 14px 18px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
     }
     div[data-testid="stMetric"] label {
-        color: #57534E !important;
+        color: #525B56 !important;
         font-size: 0.85rem !important;
     }
     div[data-testid="stMetricValue"] {
-        color: #1C1917 !important;
+        color: #1B3B32 !important;
     }
 
-    /* Minimalist Tabs */
+    /* Tinted Tab Bar with Deep Sage Active Pill */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 6px;
-        background-color: #EFECE6;
-        padding: 5px;
+        gap: 8px;
+        background-color: #DCD8CE;
+        padding: 6px;
         border-radius: 10px;
-        border: 1px solid #E5E5E0;
+        border: 1px solid #CBC6BA;
     }
     .stTabs [data-baseweb="tab"] {
         border-radius: 7px;
         padding: 8px 18px;
-        color: #57534E !important;
+        color: #3F4743 !important;
         font-weight: 500;
     }
     .stTabs [data-baseweb="tab"] p {
-        color: #57534E !important;
+        color: #3F4743 !important;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #FFFFFF !important;
-        color: #1C1917 !important;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        background-color: #2D5A4C !important;
+        color: #FFFFFF !important;
     }
     .stTabs [aria-selected="true"] p {
-        color: #1C1917 !important;
+        color: #FFFFFF !important;
         font-weight: 600;
     }
 
     /* Clean Chat Bubbles */
     div[data-testid="stChatMessage"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #E5E5E0 !important;
+        border: 1px solid #D5D1C8 !important;
         border-radius: 10px;
         padding: 12px 16px;
         margin-bottom: 10px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
     div[data-testid="stChatMessage"] p, div[data-testid="stChatMessage"] div {
-        color: #1C1917 !important;
+        color: #1F2421 !important;
     }
 
     /* Clean Form Card */
     div[data-testid="stForm"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #E5E5E0 !important;
+        border: 1px solid #D5D1C8 !important;
         border-radius: 12px;
         padding: 22px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
 
-    /* Crisp Light Inputs & Chat Box */
+    /* Crisp Inputs & Chat Box */
     div[data-testid="stChatInput"],
     div[data-testid="stChatInput"] > div,
     div[data-testid="stChatInput"] textarea,
@@ -123,26 +125,26 @@ st.markdown("""
     div[data-baseweb="textarea"] textarea,
     div[data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
-        color: #1C1917 !important;
-        caret-color: #1C1917 !important;
-        border-color: #D6D3CD !important;
+        color: #1F2421 !important;
+        caret-color: #2D5A4C !important;
+        border-color: #BDB8AC !important;
     }
 
     input::placeholder, textarea::placeholder {
-        color: #78716C !important;
-        -webkit-text-fill-color: #78716C !important;
+        color: #78756E !important;
+        -webkit-text-fill-color: #78756E !important;
     }
 
     ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {
         background-color: #FFFFFF !important;
-        color: #1C1917 !important;
+        color: #1F2421 !important;
     }
 
-    /* Sober Primary Action Buttons */
+    /* Deep Sage Primary Submit Button */
     div[data-testid="stFormSubmitButton"] > button {
-        background-color: #292524 !important;
+        background-color: #2D5A4C !important;
         color: #FFFFFF !important;
-        border: 1px solid #292524 !important;
+        border: 1px solid #2D5A4C !important;
         border-radius: 8px;
         font-weight: 500;
         padding: 0.5rem 1.2rem;
@@ -151,24 +153,24 @@ st.markdown("""
         color: #FFFFFF !important;
     }
     div[data-testid="stFormSubmitButton"] > button:hover {
-        background-color: #44403C !important;
+        background-color: #22453A !important;
     }
 
-    /* Subtle Secondary Buttons */
+    /* Soft Tinted Secondary Buttons */
     .stButton > button {
-        background-color: #FFFFFF !important;
-        color: #1C1917 !important;
-        border: 1px solid #D6D3CD !important;
+        background-color: #F7F6F2 !important;
+        color: #1B3B32 !important;
+        border: 1px solid #B7CCC2 !important;
         border-radius: 8px;
         font-weight: 500;
         padding: 0.45rem 1rem;
     }
     .stButton > button p {
-        color: #1C1917 !important;
+        color: #1B3B32 !important;
     }
     .stButton > button:hover {
-        background-color: #F5F5F4 !important;
-        border-color: #A8A29E !important;
+        background-color: #DCE7E2 !important;
+        border-color: #2D5A4C !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -319,14 +321,14 @@ with tab_admin:
                     score_counts, names="Lead Score", values="Count", hole=0.5,
                     title="Lead Priority Distribution",
                     color="Lead Score",
-                    color_discrete_map={"Hot": "#B91C1C", "Warm": "#B45309", "Cold": "#475569"}
+                    color_discrete_map={"Hot": "#B91C1C", "Warm": "#D97706", "Cold": "#2D5A4C"}
                 )
                 fig_pie.update_layout(
                     paper_bgcolor="#FFFFFF",
                     plot_bgcolor="#FFFFFF",
-                    font=dict(color="#1C1917", size=13),
-                    title_font=dict(color="#1C1917", size=16),
-                    legend=dict(font=dict(color="#1C1917", size=12))
+                    font=dict(color="#1F2421", size=13),
+                    title_font=dict(color="#1B3B32", size=16),
+                    legend=dict(font=dict(color="#1F2421", size=12))
                 )
                 st.plotly_chart(fig_pie, use_container_width=True, theme=None)
 
@@ -337,16 +339,16 @@ with tab_admin:
                     interest_counts, x="Interest", y="Count",
                     title="Inquiries by Program / Service",
                     color="Interest",
-                    color_discrete_sequence=["#292524", "#57534E", "#78716C", "#A8A29E"]
+                    color_discrete_sequence=["#2D5A4C", "#4A7C6D", "#739E91", "#9BBAB0"]
                 )
                 fig_bar.update_layout(
                     showlegend=False,
                     paper_bgcolor="#FFFFFF",
                     plot_bgcolor="#FFFFFF",
-                    font=dict(color="#1C1917", size=13),
-                    title_font=dict(color="#1C1917", size=16),
-                    xaxis=dict(title_font=dict(color="#1C1917"), tickfont=dict(color="#44403C"), gridcolor="#E5E5E0"),
-                    yaxis=dict(title_font=dict(color="#1C1917"), tickfont=dict(color="#44403C"), gridcolor="#E5E5E0")
+                    font=dict(color="#1F2421", size=13),
+                    title_font=dict(color="#1B3B32", size=16),
+                    xaxis=dict(title_font=dict(color="#1F2421"), tickfont=dict(color="#3F4743"), gridcolor="#EAE7DF"),
+                    yaxis=dict(title_font=dict(color="#1F2421"), tickfont=dict(color="#3F4743"), gridcolor="#EAE7DF")
                 )
                 st.plotly_chart(fig_bar, use_container_width=True, theme=None)
 
