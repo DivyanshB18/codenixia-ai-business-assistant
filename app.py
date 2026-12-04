@@ -107,6 +107,32 @@ st.markdown("""
         padding: 24px;
     }
 
+    /* Dark Theme Fix for Chat Input, Text Inputs, Textareas & Selectboxes */
+    div[data-testid="stChatInput"],
+    div[data-testid="stChatInput"] > div,
+    div[data-testid="stChatInput"] textarea,
+    input, textarea, select,
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="input"] input,
+    div[data-baseweb="textarea"] > div,
+    div[data-baseweb="textarea"] textarea,
+    div[data-baseweb="select"] > div {
+        background-color: #0F172A !important;
+        color: #F8FAFC !important;
+        caret-color: #38BDF8 !important;
+        border-color: rgba(129, 140, 248, 0.35) !important;
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: #94A3B8 !important;
+        -webkit-text-fill-color: #94A3B8 !important;
+    }
+
+    ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {
+        background-color: #0F172A !important;
+        color: #F8FAFC !important;
+    }
+
     /* Primary Buttons */
     .stButton > button, div[data-testid="stFormSubmitButton"] > button {
         background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%) !important;
